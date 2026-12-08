@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02060a">
+<meta name="description" content="UNIVERSAL FLASH TOOL by Mapry - Android security & servicing console">
+<title>UNIVERSAL FLASH TOOL // MAPRY</title>
+<style>
+:root{--bg:#02060a;--panel:#071019;--panel2:#0b1a26;--line:#123044;--line2:#1c4a63;--text:#d7f7ff;--muted:#5f8aa3;--green:#00ff9c;--cyan:#22d3ee;--red:#ff3b6b;--amber:#ffc857;--glow:0 0 12px #00ff9c88}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;color:var(--text);font:14px/1.5 "SFMono-Regular",Consolas,"Roboto Mono",Menlo,monospace;background:var(--bg);overflow-x:hidden}
+#matrix{position:fixed;inset:0;z-index:0;opacity:.28;pointer-events:none}body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,#00000055 2px 3px);mix-blend-mode:overlay;opacity:.5}
+body::before{content:"";position:fixed;left:0;right:0;height:120px;z-index:2;pointer-events:none;top:-140px;background:linear-gradient(to bottom,transparent,#00ff9c22,transparent);animation:sweep 6s linear infinite}@keyframes sweep{0%{top:-140px}100%{top:100%}}
+header,main,nav,footer{position:relative;z-index:3}
+#boot{position:fixed;inset:0;z-index:50;background:#000;color:var(--green);padding:24px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow:hidden;text-shadow:0 0 6px #00ff9c99;transition:opacity .6s ease,visibility .6s ease}
+#boot.done{opacity:0;visibility:hidden}#boot .cursor{display:inline-block;width:8px;height:14px;background:var(--green);animation:blink 1s steps(1) infinite;vertical-align:-2px}@keyframes blink{50%{opacity:0}}
+header{padding:26px 18px 10px;text-align:center}.badge{display:inline-block;font-size:10px;letter-spacing:2px;color:var(--green);border:1px solid var(--line2);padding:4px 10px;border-radius:999px;background:#00ff9c0d;box-shadow:var(--glow)}
+.logo{width:70px;height:70px;margin:14px auto 12px;border-radius:18px;background:radial-gradient(circle at 30% 20%,#0e3a2c,#04121a);border:1px solid var(--line2);display:grid;place-items:center;font-size:32px;box-shadow:0 0 25px #00ff9c44,inset 0 0 20px #00ff9c22;position:relative;overflow:hidden}
+.logo::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#00ff9c55,transparent 40%);animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:22px;letter-spacing:3px;margin:0;font-weight:800;color:#eafff7;position:relative;display:inline-block;text-shadow:0 0 10px #00ff9c88}
+h1.glitch::before,h1.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+h1.glitch::before{color:var(--cyan);transform:translate(2px,-1px);opacity:.8;clip-path:inset(0 0 55% 0);animation:gl1 2.4s infinite linear alternate}
+h1.glitch::after{color:var(--red);transform:translate(-2px,1px);opacity:.8;clip-path:inset(55% 0 0 0);animation:gl2 1.8s infinite linear alternate}
+@keyframes gl1{0%,90%,100%{transform:translate(0,0)}92%{transform:translate(-3px,1px)}94%{transform:translate(3px,-1px)}}@keyframes gl2{0%,90%,100%{transform:translate(0,0)}93%{transform:translate(3px,1px)}96%{transform:translate(-3px,-1px)}}
+header p{color:var(--muted);margin:8px 0 0;font-size:10.5px;letter-spacing:2px}
+main{max-width:760px;margin:auto;padding:0 15px 40px}
+.status{background:linear-gradient(110deg,#062018,#04121a);border:1px solid var(--line2);padding:14px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;margin:10px 0 20px;box-shadow:inset 0 0 30px #00ff9c10}
+.status small{color:var(--muted);font-size:10px;letter-spacing:1.5px}.status b{color:var(--green);text-shadow:var(--glow)}
+.dot{width:9px;height:9px;background:var(--green);display:inline-block;border-radius:50%;margin-right:8px;box-shadow:0 0 10px var(--green);animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.85)}}
+.section-title{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--cyan);margin:22px 2px 10px;border-left:2px solid var(--green);padding-left:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;color:var(--text);min-height:112px;cursor:pointer;font-family:inherit;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .08s}
+.tile::before{content:"";position:absolute;left:0;top:0;height:100%;width:2px;background:linear-gradient(var(--green),transparent);opacity:.6}
+.tile:hover,.tile:focus-visible{border-color:var(--green);box-shadow:0 0 18px #00ff9c33;outline:none}.tile:active{transform:scale(.98)}
+.ico{font-size:22px;margin-bottom:9px}.tile b{display:block;font-size:13px;letter-spacing:.5px}.tile small{display:block;color:var(--muted);font-size:10.5px;margin-top:6px;line-height:1.4}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px;box-shadow:inset 0 0 25px #00ff9c08}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--cyan);letter-spacing:1px}.card p,.card li{color:#a9c7d6;font-size:12.5px;line-height:1.6}.card ul{padding-left:18px;margin:8px 0}
+.warning{border-color:#5a3a12;background:#1a1206;box-shadow:none}.warning h2{color:var(--amber)}
+button.action{background:#062a1f;border:1px solid var(--green);color:var(--green);border-radius:9px;padding:10px 14px;font-weight:700;margin:6px 6px 0 0;cursor:pointer;font-family:inherit;letter-spacing:1px;font-size:11px;text-transform:uppercase;transition:.2s}
+button.action:hover{background:#00ff9c;color:#03120c;box-shadow:var(--glow)}
+input{width:100%;background:#04101a;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:9px;margin:6px 0 12px;font-family:inherit;font-size:13px}
+input:focus{outline:none;border-color:var(--green);box-shadow:0 0 12px #00ff9c33}label{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.term{background:#02090d;border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:11.5px;color:var(--green);white-space:pre-wrap;min-height:60px;line-height:1.6;text-shadow:0 0 5px #00ff9c66}
+.term .k{color:var(--cyan)}.term .v{color:#e8fff8}.term .w{color:var(--amber)}
+nav{position:sticky;bottom:0;z-index:20;background:#02060aee;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:6px;cursor:pointer;font-family:inherit;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+nav button span{display:block;font-size:18px;margin-bottom:3px}nav button:hover{color:var(--text)}nav button[aria-current="page"]{color:var(--green);text-shadow:var(--glow)}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:#33566a;font-size:10.5px;padding:18px;letter-spacing:1.5px;text-transform:uppercase}footer b{color:var(--green);letter-spacing:2px;text-shadow:var(--glow)}
+@media (max-width:380px){h1{font-size:18px}.grid{gap:8px}.tile{padding:12px}}
+#soundToggle{position:fixed;top:12px;right:12px;z-index:40;background:#04101a;border:1px solid var(--line2);color:var(--green);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:10px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;box-shadow:0 0 10px #00ff9c33}
+#soundToggle:hover{background:#00ff9c;color:#03120c}#soundToggle.off{color:var(--red);border-color:#5a1224;box-shadow:0 0 10px #ff3b6b44}
+#killScreen{position:fixed;inset:0;z-index:9999;background:#000;color:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;font-family:monospace;font-size:16px;text-shadow:0 0 10px #ff3b6b88;animation:fade .4s ease}
+#killScreen .icon{font-size:60px;margin-bottom:20px}#killScreen .title{font-size:20px;letter-spacing:3px;margin-bottom:14px}#killScreen .msg{font-size:13px;color:#a9c7d6;line-height:1.6;max-width:400px}#killScreen .sig{font-size:10px;color:#33566a;margin-top:30px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<button id="soundToggle" type="button" aria-label="Toggle sound">🔊 SOUND: ON</button>
+<div id="boot" role="status" aria-live="polite"></div>
+<header>
+  <div class="badge">◈ SECURE CONSOLE v3.7 ◈</div>
+  <div class="logo">🛡️</div>
+  <h1 class="glitch" data-text="UNIVERSAL FLASH TOOL">UNIVERSAL FLASH TOOL</h1>
+  <p>ANDROID SECURITY &amp; SERVICING CONSOLE</p>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="status"><div><span class="dot"></span><b>SYSTEM ONLINE</b><br><small>SECURE MODULE ACTIVE</small></div><span style="font-size:10px;color:var(--muted)">AUTH: MAPRY</span></div>
+  <div class="section-title">// Servicing Modules</div>
+  <div class="grid">
+    <button type="button" class="tile" data-go="firmware" aria-label="Flash Firmware"><div class="ico">📦</div><b>Flash Firmware</b><small>Firmware preparation &amp; safe flashing guide</small></button>
+    <button type="button" class="tile" data-go="frp" aria-label="FRP Service"><div class="ico">🛡️</div><b>FRP Service</b><small>Owner-authorized account recovery</small></button>
+    <button type="button" class="tile" data-go="info" aria-label="Phone Information"><div class="ico">📱</div><b>Phone Information</b><small>View data available to this app</small></button>
+    <button type="button" class="tile" data-go="boot" aria-label="Boot Repair"><div class="ico">🔧</div><b>Boot Repair</b><small>Bootloop &amp; recovery troubleshooting</small></button>
+    <button type="button" class="tile" data-go="imei" aria-label="IMEI Service"><div class="ico">🪪</div><b>IMEI Service</b><small>Check lawful repair requirements</small></button>
+    <button type="button" class="tile" data-go="lock" aria-label="Screen Lock"><div class="ico">🔒</div><b>Screen Lock</b><small>Official owner recovery options</small></button>
+    <button type="button" class="tile" data-go="backup" aria-label="Backup and Restore"><div class="ico">💾</div><b>Backup &amp; Restore</b><small>Backup checklist &amp; export notes</small></button>
+    <button type="button" class="tile" data-go="usb" aria-label="USB Tools"><div class="ico">🔌</div><b>USB Tools</b><small>Connection &amp; compatibility notes</small></button>
+  </div>
+  <div class="card warning"><h2>⚠ Security Notice</h2><p>This Android app is a companion dashboard. A standard Android app cannot flash every device, rewrite boot partitions, bypass FRP, or read protected identifiers. Most operations require a PC, authorized service software, correct USB drivers and exact firmware.</p></div>
+</section>
+<section id="info" class="page">
+  <div class="section-title">// Phone Information</div>
+  <div class="card"><h2>Data available to this app</h2><div id="device" class="term">Scanning environment…</div><button type="button" class="action" id="refreshInfo">Rescan</button></div>
+  <div class="card"><h2>For full device details</h2><p>Open Settings → About phone for model, Android version, build number and security patch. IMEI and serial are intentionally not collected by this app.</p></div>
+</section>
+<section id="firmware" class="page"><div class="section-title">// Flash Firmware</div><div class="card"><h2>Before flashing</h2><ul><li>Confirm exact model and regional variant.</li><li>Use firmware from manufacturer or authorized source.</li><li>Back up customer data and confirm battery level.</li><li>Check anti-rollback and bootloader requirements.</li></ul><p>Direct firmware flashing is not supported by this Android-only prototype. Most brands require a PC or dedicated service tool.</p></div></section>
+<section id="frp" class="page"><div class="section-title">// FRP Service</div><div class="card"><h2>Owner-authorized recovery</h2><p>Ask the owner to sign in with the Google account previously synced to the device, or use Google's official account recovery. A security waiting period may apply after a password reset.</p><p>This app does not bypass Factory Reset Protection.</p></div></section>
+<section id="boot" class="page"><div class="section-title">// Boot Repair</div><div class="card"><h2>Safe first checks</h2><ul><li>Confirm charge and use a known-good cable.</li><li>Try the manufacturer's documented recovery or safe mode.</li><li>Do not erase data without customer approval.</li><li>Use only firmware for the exact model and region.</li></ul><p>Partition writing and bootloader repair require supported service tools; this app does not perform them.</p></div></section>
+<section id="imei" class="page"><div class="section-title">// IMEI Service</div><div class="card"><h2>Legal device-identity service</h2><p>IMEI is a regulated identifier. This app does not read, change, generate or rewrite IMEI numbers. For a damaged or missing identifier, use the manufacturer's or carrier's authorized repair process and keep proof of ownership.</p></div></section>
+<section id="lock" class="page"><div class="section-title">// Screen Lock</div><div class="card"><h2>Legitimate recovery</h2><p>Ask the owner to use the device maker's official recovery options. A factory reset erases data and may trigger FRP. Confirm ownership and obtain written approval before any reset.</p></div></section>
+<section id="backup" class="page"><div class="section-title">// Backup &amp; Restore</div><div class="card"><h2>Customer backup checklist</h2><ul><li>Confirm what data the customer wants saved.</li><li>Use built-in Google or manufacturer backup.</li><li>Copy photos and documents to approved storage.</li><li>Verify the backup before repair or reset.</li><li>Never store customer passwords in this app.</li></ul><label for="notes">Repair / backup notes (session only)</label><input id="notes" placeholder="Customer job notes…" autocomplete="off"><button type="button" class="action" id="exportNotes">Export Notes</button></div></section>
+<section id="usb" class="page"><div class="section-title">// USB Tools</div><div class="card"><h2>Connection checklist</h2><ul><li>Use a reliable data cable — not charge-only.</li><li>Unlock phone and select File Transfer if needed.</li><li>Approve USB debugging only for trusted devices.</li><li>Do not connect unknown devices or install untrusted drivers.</li></ul><p>USB host access depends on Android version and device support. This prototype does not communicate with phone flashing interfaces.</p></div></section>
+</main>
+<nav>
+  <button type="button" data-go="home" aria-current="page"><span>⌂</span>Home</button>
+  <button type="button" data-go="info"><span>📱</span>Phone</button>
+  <button type="button" data-go="firmware"><span>📦</span>Firmware</button>
+  <button type="button" data-go="backup"><span>💾</span>Backup</button>
+</nav>
+<footer>DEVELOPED BY <b>MAPRY</b> · SECURE CONSOLE · <span id="clock"></span></footer>
+<script>
+'use strict';
+const Sound = (function(){let ctx=null,enabled=true;function init(){if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();return ctx;}function unlock(){const c=init();if(!c)return;if(c.state==='suspended')c.resume();}function tone({freq=440,type='sine',dur=0.1,vol=0.05,slideTo=null,delay=0}){if(!enabled)return;const c=init();if(!c)return;if(c.state==='suspended')c.resume();const t0=c.currentTime+delay,osc=c.createOscillator(),gain=c.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,t0);if(slideTo!==null)osc.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);gain.gain.setValueAtTime(0.0001,t0);gain.gain.exponentialRampToValueAtTime(vol,t0+0.015);gain.gain.exponentialRampToValueAtTime(0.0001,t0+dur);osc.connect(gain).connect(c.destination);osc.start(t0);osc.stop(t0+dur+0.05);}function noise({dur=0.15,vol=0.05,delay=0}){if(!enabled)return;const c=init();if(!c)return;if(c.state==='suspended')c.resume();const t0=c.currentTime+delay,bufferSize=c.sampleRate*dur,buffer=c.createBuffer(1,bufferSize,c.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<bufferSize;i++)data[i]=(Math.random()*2-1)*(1-i/bufferSize);const src=c.createBufferSource();src.buffer=buffer;const gain=c.createGain();gain.gain.setValueAtTime(vol,t0);gain.gain.exponentialRampToValueAtTime(0.0001,t0+dur);const filter=c.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1200;filter.Q.value=0.8;src.connect(filter).connect(gain).connect(c.destination);src.start(t0);}return{unlock,_ctx:()=>init(),setEnabled(v){enabled=!!v;if(enabled)unlock();},isEnabled(){return enabled;},boot(){tone({freq:200,type:'sine',dur:0.6,vol:0.05,slideTo:800});tone({freq:800,type:'sine',dur:0.1,vol:0.05,delay:0.62});},click(){tone({freq:900,type:'sine',dur:0.04,vol:0.05,slideTo:700});},hover(){tone({freq:1600,type:'sine',dur:0.025,vol:0.025});},success(){tone({freq:660,type:'sine',dur:0.12,vol:0.06});tone({freq:990,type:'sine',dur:0.16,vol:0.05,delay:0.1});},error(){tone({freq:220,type:'sine',dur:0.2,vol:0.08,slideTo:110});noise({dur:0.15,vol:0.05,delay:0.02});},type(){tone({freq:1200+Math.random()*300,type:'sine',dur:0.015,vol:0.025});},nav(){tone({freq:500,type:'sine',dur:0.12,vol:0.05,slideTo:900});}};})();
+const soundToggle=document.getElementById('soundToggle');try{const saved=localStorage.getItem('maprySound');if(saved==='off')Sound.setEnabled(false);}catch(e){}
+function refreshSoundBtn(){if(!soundToggle)return;const on=Sound.isEnabled();soundToggle.textContent=on?'🔊 SOUND: ON':'🔇 SOUND: OFF';soundToggle.classList.toggle('off',!on);}refreshSoundBtn();if(soundToggle){soundToggle.addEventListener('click',()=>{const next=!Sound.isEnabled();Sound.setEnabled(next);try{localStorage.setItem('maprySound',next?'on':'off');}catch(e){}refreshSoundBtn();if(next)Sound.click();});}
+['pointerdown','touchstart','keydown'].forEach(ev=>{document.addEventListener(ev,()=>Sound.unlock(),{once:true,passive:true});});
+(function matrix(){const c=document.getElementById('matrix');if(!c)return;const ctx=c.getContext('2d');let w,h,cols,drops;const chars='アイウエオカキクケコサシスセソタチツテト0123456789ABCDEF<>{}[]#$%&*+=/\\';function resize(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/14);drops=new Array(cols).fill(0).map(()=>Math.random()*h);}function draw(){ctx.fillStyle='rgba(2,6,10,0.08)';ctx.fillRect(0,0,w,h);ctx.font='14px monospace';for(let i=0;i<cols;i++){const ch=chars[Math.floor(Math.random()*chars.length)];ctx.fillStyle=Math.random()>0.97?'#ffffff':'#00ff9c';ctx.fillText(ch,i*14,drops[i]);if(drops[i]>h&&Math.random()>0.975)drops[i]=0;drops[i]+=14;}}resize();addEventListener('resize',resize);setInterval(draw,55);})();
+(function boot(){const el=document.getElementById('boot');if(!el)return;const lines=['[ OK ] Initializing secure module...','[ OK ] Loading kernel modules...','[ OK ] Mounting encrypted volume...','[ OK ] Verifying signature chain...','[ OK ] Auth token accepted: MAPRY','[ OK ] Universal Flash Tool v3.7 ready','','> ACCESS GRANTED',''];let i=0;const cursor='<span class="cursor"></span>';function step(){if(i<lines.length){el.innerHTML+=lines[i]+'\n';el.innerHTML+=cursor;const txt=el.textContent.replace(/\n$/,'');el.textContent=txt+(i<lines.length-1?'\n':'');el.innerHTML+=cursor;Sound.type();i++;setTimeout(step,i===1?420:200);}else{setTimeout(()=>el.classList.add('done'),700);}}el.textContent='';step();const playBoot=()=>{Sound.unlock();Sound.boot();document.removeEventListener('pointerdown',playBoot);document.removeEventListener('touchstart',playBoot);document.removeEventListener('keydown',playBoot);};document.addEventListener('pointerdown',playBoot,{once:true,passive:true});document.addEventListener('touchstart',playBoot,{once:true,passive:true});document.addEventListener('keydown',playBoot,{once:true});})();
+const pages=document.querySelectorAll('.page'),navButtons=document.querySelectorAll('nav [data-go]');
+function show(id){const target=document.getElementById(id);if(!target){Sound.error();return;}Sound.nav();pages.forEach(p=>p.classList.toggle('active',p.id===id));navButtons.forEach(b=>{if(b.dataset.go===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo(0,0);}
+document.querySelectorAll('[data-go]').forEach(b=>{b.addEventListener('click',()=>{Sound.click();show(b.dataset.go);});b.addEventListener('pointerenter',()=>Sound.hover());});
+function esc(s){return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
+function deviceInfo(){const el=document.getElementById('device');if(!el)return;const ua=navigator.userAgent,os=/Android ([0-9.]+)/.exec(ua);el.innerHTML='<span class="k">[platform]</span> <span class="v">Android / WebView</span>\n<span class="k">[android] </span> <span class="v">'+(os?esc(os[1]):'not exposed')+'</span>\n<span class="k">[browser] </span> <span class="v">'+esc(ua)+'</span>\n<span class="k">[screen]  </span> <span class="v">'+screen.width+' × '+screen.height+' px</span>\n<span class="k">[auth]    </span> <span class="v">MAPRY</span>';}
+const refreshBtn=document.getElementById('refreshInfo');if(refreshBtn)refreshBtn.addEventListener('click',()=>{Sound.click();deviceInfo();Sound.success();});deviceInfo();
+const notesInput=document.getElementById('notes');if(notesInput){try{notesInput.value=sessionStorage.getItem('jobNotes')||'';}catch(e){}notesInput.addEventListener('input',()=>{Sound.type();try{sessionStorage.setItem('jobNotes',notesInput.value);}catch(e){}});}
+const exportBtn=document.getElementById('exportNotes');if(exportBtn)exportBtn.addEventListener('click',()=>{const raw=(notesInput&&notesInput.value.trim())||'';if(!raw){Sound.error();alert('No notes to export. Please type something first.');return;}if(/[<>]/.test(raw)){Sound.error();alert('Notes contain invalid characters (< or >). Please remove them.');return;}Sound.success();const blob=new Blob(['UNIVERSAL FLASH TOOL by MAPRY\n\n'+raw],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mapry-job-notes.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+(function clock(){const el=document.getElementById('clock');if(!el)return;function tick(){const d=new Date();el.textContent=d.toLocaleTimeString('en-GB',{hour12:false});}tick();setInterval(tick,1000);})();
+let humOsc=null,humGain=null;function startAmbientHum(){if(!Sound.isEnabled())return;const c=Sound._ctx();if(!c||humOsc)return;humOsc=c.createOscillator();humGain=c.createGain();humOsc.type='sine';humOsc.frequency.value=60;humGain.gain.value=0.006;humOsc.connect(humGain).connect(c.destination);humOsc.start();}function stopAmbientHum(){if(humOsc){try{humOsc.stop();}catch(e){}humOsc=null;}if(humGain){try{humGain.disconnect();}catch(e){}humGain=null;}}
+window.addEventListener('pointerdown',()=>{if(Sound.isEnabled())startAmbientHum();},{once:true,passive:true});soundToggle?.addEventListener('click',()=>{if(Sound.isEnabled())startAmbientHum();else stopAmbientHum();});
+window.addEventListener('error',()=>Sound.error());window.addEventListener('unhandledrejection',()=>Sound.error());
+</script>
+</body></html>
